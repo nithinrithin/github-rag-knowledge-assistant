@@ -1,0 +1,73 @@
+# Git-Aware RAG Knowledge Assistant Configuration
+
+# Repository Configuration
+repositories:
+  # Add your test repo here
+  sources:
+    - url: "https://github.com/nithinrithin/PeersLandLLM"
+      branch: "main"
+      enabled: true
+  
+  # File patterns to include/exclude
+  include_patterns:
+    - "*.md"
+    - "*.rst"
+    - "*.txt"
+    - "docs/**/*"
+  exclude_patterns:
+    - "node_modules/**"
+    - ".git/**"
+    - "*.log"
+    - "**/__pycache__/**"
+
+# Chunking Configuration
+chunking:
+  chunk_size: 1000
+  chunk_overlap: 200
+  separators: ["\n\n", "\n", " ", ""]
+
+# Embedding Configuration
+embeddings:
+  provider: "huggingface"  # Options: huggingface, openai
+  model: "sentence-transformers/all-mpnet-base-v2"
+  dimension: 768
+  batch_size: 32
+
+# Vector Store Configuration
+vector_store:
+  type: "faiss"  # Options: faiss, pinecone (future)
+  index_path: "./data/faiss_index.bin"
+  metadata_path: "./data/metadata.json"
+  index_type: "IndexFlatL2"
+
+# LLM Configuration
+llm:
+  provider: "gpt4all"  # Options: gpt4all, openai
+  model: "mistral-7b-openorca.Q4_0.gguf"
+  temperature: 0.7
+  max_tokens: 150  # Reduced for shorter answers (old: 512)
+  top_k_results: 3
+  # Old config for longer answers:
+  # max_tokens: 512
+  # temperature: 0.7
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["http://localhost:8501", "*"]
+  rate_limit: 100  # requests per minute per API key
+
+# Observability
+observability:
+  enable_metrics: true
+  metrics_port: 9090
+  log_level: "INFO"
+  log_format: "json"
+  log_queries: true
+
+# Cache Configuration
+cache:
+  enabled: true
+  ttl_hours: 24
+  directory: "./data/cache"
